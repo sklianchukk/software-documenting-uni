@@ -1,0 +1,77 @@
+<!-- view_layer/views/edit.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Edit App</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+</head>
+
+<body class="form-page">
+
+<div class="form-container">
+
+    <h1>
+        <i class="fa-solid fa-pen"></i>
+        Edit Application
+    </h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="title"
+            value="<%= app.title %>"
+            required
+        >
+
+        <input
+            type="text"
+            name="category"
+            value="<%= app.category %>"
+            required
+        >
+
+        <input
+            type="text"
+            name="developer"
+            value="<%= app.developer %>"
+            required
+        >
+
+        <input
+            type="number"
+            step="0.1"
+            name="rating"
+            value="<%= app.rating %>"
+            required
+        >
+
+        <input
+            type="number"
+            name="downloads"
+            value="<%= app.downloads %>"
+            required
+        >
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!-- view_layer/views/index.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Google Play Store</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div class="logo">
+
+            <i class="fa-brands fa-google-play"></i>
+
+            <span>Google Play</span>
+
+        </div>
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                placeholder="Search apps, games, books..."
+            >
+
+        </div>
+
+        <div class="top-icons">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <i class="fa-solid fa-gear"></i>
+
+            <div class="profile">
+                <i class="fa-solid fa-circle-user"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+    <aside class="sidebar">
+
+        <div class="menu-item active">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <span>Apps</span>
+        </div>
+
+        <div class="menu-item">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>Games</span>
+        </div>
+
+        <div class="menu-item">
+            <i class="fa-solid fa-film"></i>
+            <span>Movies</span>
+        </div>
+
+        <div class="menu-item">
+            <i class="fa-solid fa-book"></i>
+            <span>Books</span>
+        </div>
+
+    </aside>
+
+    <main class="content">
+
+        <div class="content-top">
+
+            <h1>Applications</h1>
+
+            <a href="/add" class="add-btn">
+                <i class="fa-solid fa-plus"></i>
+                Add Application
+            </a>
+
+        </div>
+
+        <div class="cards">
+
+            <% apps.forEach(app => { %>
+
+            <div class="app-card">
+
+                <div class="app-header">
+
+                    <div class="app-icon">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+
+                    <div>
+
+                        <h2><%= app.title %></h2>
+
+                        <p><%= app.developer %></p>
+
+                    </div>
+
+                </div>
+
+                <div class="app-info">
+
+                    <div>
+                        <span>Category</span>
+                        <strong><%= app.category %></strong>
+                    </div>
+
+                    <div>
+                        <span>Rating</span>
+                        <strong>
+                            <i class="fa-solid fa-star"></i>
+                            <%= app.rating %>
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Downloads</span>
+                        <strong><%= app.downloads %></strong>
+                    </div>
+
+                </div>
+
+                <div class="card-buttons">
+
+                    <a
+                        href="/edit/<%= app.id %>"
+                        class="edit-btn"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                        Edit
+                    </a>
+
+                    <a
+                        href="/delete/<%= app.id %>"
+                        class="delete-btn"
+                    >
+                        <i class="fa-solid fa-trash"></i>
+                        Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+            <% }) %>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
