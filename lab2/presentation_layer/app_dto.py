@@ -1,0 +1,3 @@
+
+class AppDTO:
+    pass
