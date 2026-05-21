@@ -1,0 +1,10 @@
+{
+    "strategy": "kafka",
+    "redis": {
+        "host": "localhost",
+        "port": 6379,
+        "db": 0
+    },
+    "kafka_servers": "localhost:9092",
+    "kafka_topic": "play_store_data"
+}
