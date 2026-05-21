@@ -1,0 +1,23 @@
+# compiled python files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# virtual environments
+venv/
+env/
+.env
+
+# database files
+*.db
+*.sqlite3
+
+# generated data files
+output.json
+
+# os specific files
+.DS_Store
+
+# ide and editor directories
+.vscode/
+.idea/
